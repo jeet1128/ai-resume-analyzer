@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-bg"></div>
+
+<nav class="navbar glass-nav">
+    <div class="brand">
+        <div class="brand-icon">AI</div>
+        <div>
+            <h3>Resume Analyzer</h3>
+            <span>ATS + Gemini AI Scoring</span>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+      <a href="/history">History</a>
+        <a href="https://ai.google.dev/" target="_blank">Gemini</a>
+    </div>
+</nav>
+
+<section class="hero advanced-hero">
+    <div class="hero-badge">AI-Powered Resume Intelligence</div>
+
+    <h1>Analyze Your Resume Like a Recruiter</h1>
+
+    <p>
+        Upload your resume, paste a job description, and get a realistic ATS-style match score,
+        missing skills, strengths, red flags, and improvement suggestions.
+    </p>
+
+    <div class="hero-stats">
+        <div>
+            <strong>100</strong>
+            <span>Score Scale</span>
+        </div>
+        <div>
+            <strong>ATS</strong>
+            <span>Keyword Match</span>
+        </div>
+        <div>
+            <strong>PDF</strong>
+            <span>Report Export</span>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="upload-layout">
+
+        <div class="upload-info-card">
+            <span class="small-label">How it works</span>
+
+            <h2>Get a detailed resume score in seconds</h2>
+
+            <div class="step-list">
+
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h4>Upload Resume</h4>
+                        <p>Upload a clear PDF version of your resume.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h4>Paste Job Description</h4>
+                        <p>Add the target job description for accurate resume comparison.</p>
+                    </div>
+                </div>
+
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h4>View AI Report</h4>
+                        <p>Get score breakdown, keywords, red flags, and recruiter-style feedback.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="upload-card advanced-card">
+            <div class="card-header">
+                <div>
+                    <span class="small-label">Start Analysis</span>
+                    <h2>Upload Resume</h2>
+                </div>
+
+                <div class="card-icon">📄</div>
+            </div>
+
+            {% if error %}
+                <div class="error-box">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form action="/analyze" method="post" enctype="multipart/form-data" onsubmit="showLoading()">
+
+                <div class="form-group">
+                    <label>Resume PDF</label>
+
+                    <div class="file-upload-box">
+                        <input type="file" name="resume" accept=".pdf" required>
+                        <p>Upload only PDF files. Maximum file size: 5 MB.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Description</label>
+
+                    <textarea
+                        name="job_description"
+                        rows="10"
+                        placeholder="Paste the full job description here..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" id="analyzeBtn" class="primary-btn">
+                    Analyze Resume
+                    <span>→</span>
+                </button>
+
+                <div id="loadingBox" class="loading-box">
+                    <div class="spinner"></div>
+                    <p>Analyzing resume with AI... Please wait.</p>
+                </div>
+
+            </form>
+        </div>
+
+    </section>
+
+    <section class="history-section" id="history">
+
+        <div class="section-title centered-title">
+            <span class="small-label">Saved Reports</span>
+            <h2>Recent Analyses</h2>
+            <p>Your latest resume analysis reports saved in the database.</p>
+        </div>
+
+        {% if analyses %}
+            <div class="history-grid">
+
+                {% for item in analyses %}
+                    <div class="history-card advanced-card">
+
+                        <div class="history-top">
+                            <div class="history-file-icon">PDF</div>
+
+                            <div>
+                                <h3>{{ item.filename }}</h3>
+                                <p class="date">{{ item.created_at }}</p>
+                            </div>
+                        </div>
+
+                        <p class="history-preview">
+                            {{ item.analysis_result[:220] }}...
+                        </p>
+
+                        <div class="history-actions">
+                            <a href="/report/{{ item.id }}" class="mini-btn">View Report</a>
+                            <a href="/download/{{ item.id }}" class="mini-btn outline-btn">Download</a>
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="empty-history advanced-card">
+                <h3>No history yet</h3>
+                <p>Upload your first resume to generate an AI-powered report.</p>
+            </div>
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    <p>AI Resume Analyzer | Built with FastAPI, Gemini AI, SQLite, HTML, CSS</p>
+</footer>
+
+<script>
+    function showLoading() {
+        document.getElementById("loadingBox").style.display = "flex";
+        document.getElementById("analyzeBtn").disabled = true;
+        document.getElementById("analyzeBtn").innerText = "Analyzing...";
+    }
+</script>
+
+</body>
+</html>

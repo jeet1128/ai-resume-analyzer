@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Analysis Report</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="app-bg"></div>
+
+<nav class="navbar glass-nav">
+    <div class="brand">
+        <div class="brand-icon">AI</div>
+        <div>
+            <h3>Resume Analyzer</h3>
+            <span>ATS Resume Report</span>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/download/{{ analysis.id }}">Download PDF</a>
+    </div>
+</nav>
+
+<main class="rw-layout">
+
+    <aside class="rw-sidebar advanced-card">
+        <div class="rw-score-box">
+            <div class="rw-score-circle">
+                <span>{{ result.score }}</span>
+                <small>/100</small>
+            </div>
+
+            <h2>{{ result.score_label }}</h2>
+            <p>{{ result.accuracy_note }}</p>
+        </div>
+
+        <div class="rw-sidebar-actions">
+            <a href="/" class="secondary-btn">Analyze Another</a>
+            <a href="/download/{{ analysis.id }}" class="download-btn">Download PDF</a>
+        </div>
+
+        <div class="rw-file-info">
+            <span>Resume File</span>
+            <p>{{ analysis.filename }}</p>
+
+            <span>Date</span>
+            <p>{{ analysis.created_at }}</p>
+        </div>
+    </aside>
+
+    <section class="rw-main">
+
+        <div class="rw-header advanced-card">
+            <span class="small-label">Resume Intelligence Report</span>
+            <h1>Resume Score Breakdown</h1>
+            <p>
+                Review your role fit, required skills match, experience relevance,
+                ATS keywords, missing requirements, and improvement suggestions.
+            </p>
+        </div>
+
+        <div class="rw-breakdown-grid">
+
+            <div class="rw-metric-card advanced-card">
+                <div class="metric-top">
+                    <span>Role Fit</span>
+                    <strong>{{ result.role_fit }}/25</strong>
+                </div>
+                <progress value="{{ result.role_fit }}" max="25"></progress>
+            </div>
+
+            <div class="rw-metric-card advanced-card">
+                <div class="metric-top">
+                    <span>Required Skills</span>
+                    <strong>{{ result.skills_match }}/30</strong>
+                </div>
+                <progress value="{{ result.skills_match }}" max="30"></progress>
+            </div>
+
+            <div class="rw-metric-card advanced-card">
+                <div class="metric-top">
+                    <span>Experience</span>
+                    <strong>{{ result.experience_match }}/20</strong>
+                </div>
+                <progress value="{{ result.experience_match }}" max="20"></progress>
+            </div>
+
+            <div class="rw-metric-card advanced-card">
+                <div class="metric-top">
+                    <span>ATS Keywords</span>
+                    <strong>{{ result.ats_keywords }}/15</strong>
+                </div>
+                <progress value="{{ result.ats_keywords }}" max="15"></progress>
+            </div>
+
+            <div class="rw-metric-card advanced-card">
+                <div class="metric-top">
+                    <span>Resume Quality</span>
+                    <strong>{{ result.resume_quality }}/10</strong>
+                </div>
+                <progress value="{{ result.resume_quality }}" max="10"></progress>
+            </div>
+
+        </div>
+
+        <div class="rw-two-column">
+
+            <div class="rw-panel advanced-card">
+                <div class="panel-heading">
+                    <span class="panel-icon green-symbol">✓</span>
+                    <h3>Matched Keywords</h3>
+                </div>
+
+                <div class="keyword-cloud">
+                    {% for keyword in result.matched_keywords %}
+                        <span class="keyword-chip matched">{{ keyword }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="rw-panel advanced-card">
+                <div class="panel-heading">
+                    <span class="panel-icon red-symbol">!</span>
+                    <h3>Missing Keywords</h3>
+                </div>
+
+                <div class="keyword-cloud">
+                    {% for keyword in result.missing_keywords %}
+                        <span class="keyword-chip missing">{{ keyword }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+        <div class="rw-panel advanced-card">
+            <div class="panel-heading">
+                <span class="panel-icon red-symbol">!</span>
+                <h3>Major Red Flags</h3>
+            </div>
+
+            <ul class="feedback-list">
+                {% for flag in result.red_flags %}
+                    <li>{{ flag }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="rw-two-column">
+
+            <div class="rw-panel advanced-card">
+                <div class="panel-heading">
+                    <span class="panel-icon green-symbol">✓</span>
+                    <h3>Key Strengths</h3>
+                </div>
+
+                <ul class="feedback-list">
+                    {% for strength in result.strengths %}
+                        <li>{{ strength }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="rw-panel advanced-card">
+                <div class="panel-heading">
+                    <span class="panel-icon yellow-symbol">★</span>
+                    <h3>How to Improve Score</h3>
+                </div>
+
+                <ul class="feedback-list">
+                    {% for suggestion in result.suggestions %}
+                        <li>{{ suggestion }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="rw-panel advanced-card">
+            <div class="panel-heading">
+                <span class="panel-icon blue-symbol">i</span>
+                <h3>Final Recommendation</h3>
+            </div>
+
+            <p class="recommendation-text">{{ result.recommendation }}</p>
+        </div>
+
+        <div class="rw-panel advanced-card">
+            <div class="panel-heading">
+                <span class="panel-icon blue-symbol">JD</span>
+                <h3>Job Description Used</h3>
+            </div>
+
+            <p class="job-description-text">{{ analysis.job_description }}</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>AI Resume Analyzer | ATS-style resume scoring powered by Gemini AI</p>
+</footer>
+
+</body>
+</html>
