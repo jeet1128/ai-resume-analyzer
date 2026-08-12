@@ -5,5 +5,5 @@ jinja2
 pypdf
 python-dotenv
 sqlalchemy
-google-generativeai
+google-genai
 reportlab
